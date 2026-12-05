@@ -70,7 +70,6 @@
     <nav class="nav">
       <a href="#about">О нас</a>
       <a href="#prices">Цены</a>
-      <a href="#preorder">Предзаказ</a>
       <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
       <a href="#order" class="btn btn--small" target="_blank" rel="noopener" data-wa="order">Заказать</a>
@@ -84,10 +83,12 @@
       <img class="hero__logo" src="images/logo.png" alt="Royal Select">
       <p class="hero__tag">Только оригинальная парфюмерия</p>
       <h1 class="hero__title">Ароматы, которые<br>говорят за вас</h1>
-      <div class="hero__actions">
-        <a href="#order" class="btn" target="_blank" rel="noopener" data-wa="order">Заказать</a>
-        <a href="#prices" class="btn btn--ghost">Смотреть цены</a>
-      </div>
+      <p class="hero__text">Магазин оригинальной парфюмерии мировых брендов. Отливки и полные флаконы, предзаказ любого аромата, помощь в выборе.</p>
+      <ul class="hero__info">
+        <li><span>Адрес</span>г. Кандыагаш, Сауран базар</li>
+        <li><span>Время работы</span>Ежедневно, 9:00–21:00</li>
+        <li><span>Оплата</span>Kaspi, Halyk · рассрочка Kaspi Red</li>
+      </ul>
     </section>
 
     <!-- О нас -->
@@ -138,26 +139,16 @@
       <p class="empty" id="emptyProducts" hidden>Ничего не нашлось. Напишите нам — найдём нужный аромат.</p>
     </section>
 
-    <!-- Предзаказ полного флакона -->
-    <section class="section" id="preorder">
-      <h2 class="section__title">Предзаказ полного флакона</h2>
-      <p class="section__lead">Нужен полный флакон или аромата нет в каталоге? Напишите нам — привезём оригинал. Сроки и стоимость уточним в WhatsApp.</p>
-      <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="preorder">Оформить предзаказ в WhatsApp</a>
-    </section>
-
     <!-- Отзывы -->
     <section class="section" id="reviews">
       <h2 class="section__title">Отзывы</h2>
       <div class="reviews" id="reviewsList"></div>
     </section>
 
-    <!-- Заказать -->
-    <section class="section section--camel" id="order">
-      <h2 class="section__title">Заказать</h2>
-      <p class="section__lead">Нажмите «Заказать» у аромата или напишите нам — ответим в WhatsApp в течение 15 минут.</p>
-      <a class="btn btn--dark btn--wa" href="#" target="_blank" rel="noopener" data-wa="order">Написать в WhatsApp</a>
+    <!-- Оплата -->
+    <section class="section section--tint" id="payment">
+      <h2 class="section__title">Оплата</h2>
       <div class="payment">
-        <p class="payment__title">Способы оплаты</p>
         <div class="payment__list">
           <div class="pay pay--kaspi"><img class="pay__icon" src="images/pay-kaspi.png" alt=""><span>Kaspi Bank<small>Kaspi Gold · перевод · QR</small></span></div>
           <div class="pay pay--red"><img class="pay__icon" src="images/pay-kaspi-red.png" alt=""><span>Kaspi Red<small>Рассрочка</small></span></div>
