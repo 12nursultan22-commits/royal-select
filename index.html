@@ -46,8 +46,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Заставка — один раз за посещение, при перезагрузке страницы не повторяется
+    try {
+      if (sessionStorage.getItem("rsSplash")) document.documentElement.classList.add("no-splash");
+      sessionStorage.setItem("rsSplash", "1");
+    } catch (e) {}
+  </script>
 </head>
 <body>
+  <!-- Заставка с логотипом при входе -->
+  <div class="splash" aria-hidden="true">
+    <img src="images/logo.png" alt="">
+    <span class="splash__line"></span>
+  </div>
 
   <!-- Шапка -->
   <header class="header">
@@ -61,7 +73,7 @@
       <a href="#preorder">Предзаказ</a>
       <a href="#reviews">Отзывы</a>
       <a href="#contacts">Контакты</a>
-      <a href="#order" class="btn btn--small">Заказать</a>
+      <a href="#order" class="btn btn--small" target="_blank" rel="noopener" data-wa="order">Заказать</a>
     </nav>
   </header>
 
@@ -73,7 +85,7 @@
       <p class="hero__tag">Только оригинальная парфюмерия</p>
       <h1 class="hero__title">Ароматы, которые<br>говорят за вас</h1>
       <div class="hero__actions">
-        <a href="#order" class="btn">Заказать</a>
+        <a href="#order" class="btn" target="_blank" rel="noopener" data-wa="order">Заказать</a>
         <a href="#prices" class="btn btn--ghost">Смотреть цены</a>
       </div>
     </section>
@@ -129,25 +141,8 @@
     <!-- Предзаказ полного флакона -->
     <section class="section" id="preorder">
       <h2 class="section__title">Предзаказ полного флакона</h2>
-      <p class="section__lead">Нужен полный флакон или аромата нет в каталоге? Оставьте предзаказ — привезём оригинал. Сроки и стоимость уточним в WhatsApp.</p>
-      <form class="form form--light" id="preorderForm" data-title="Предзаказ полного флакона">
-        <label>Ваше имя
-          <input type="text" name="name" required autocomplete="name" placeholder="Например, Айгерим">
-        </label>
-        <label>Телефон
-          <input type="tel" name="phone" required autocomplete="tel" placeholder="+7 ___ ___ __ __">
-        </label>
-        <label>Аромат
-          <input type="text" name="product" id="preorderField" required placeholder="Бренд и название">
-        </label>
-        <label>Объём <small>(если знаете)</small>
-          <input type="text" name="volume" placeholder="Например, 100 мл">
-        </label>
-        <label>Комментарий
-          <textarea name="comment" rows="2" placeholder="Пожелания"></textarea>
-        </label>
-        <button type="submit" class="btn">Оформить предзаказ</button>
-      </form>
+      <p class="section__lead">Нужен полный флакон или аромата нет в каталоге? Напишите нам — привезём оригинал. Сроки и стоимость уточним в WhatsApp.</p>
+      <a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-wa="preorder">Оформить предзаказ в WhatsApp</a>
     </section>
 
     <!-- Отзывы -->
@@ -159,22 +154,8 @@
     <!-- Заказать -->
     <section class="section section--camel" id="order">
       <h2 class="section__title">Заказать</h2>
-      <p class="section__lead">Оставьте заявку — она откроется в WhatsApp, и мы ответим в течение 15 минут.</p>
-      <form class="form" id="orderForm" data-title="Заявка с сайта Royal Select">
-        <label>Ваше имя
-          <input type="text" name="name" required autocomplete="name" placeholder="Например, Айгерим">
-        </label>
-        <label>Телефон
-          <input type="tel" name="phone" required autocomplete="tel" placeholder="+7 ___ ___ __ __">
-        </label>
-        <label>Аромат
-          <input type="text" name="product" id="productField" placeholder="Название или «помогите выбрать»">
-        </label>
-        <label>Комментарий
-          <textarea name="comment" rows="3" placeholder="Объём, адрес доставки, пожелания"></textarea>
-        </label>
-        <button type="submit" class="btn btn--dark">Отправить заявку</button>
-      </form>
+      <p class="section__lead">Нажмите «Заказать» у аромата или напишите нам — ответим в WhatsApp в течение 15 минут.</p>
+      <a class="btn btn--dark btn--wa" href="#" target="_blank" rel="noopener" data-wa="order">Написать в WhatsApp</a>
       <div class="payment">
         <p class="payment__title">Способы оплаты</p>
         <div class="payment__list">

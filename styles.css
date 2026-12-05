@@ -312,3 +312,30 @@ a { color: inherit; text-decoration: none; }
 
 /* Скрытые элементы всегда скрыты */
 [hidden] { display: none !important; }
+
+/* Кнопки WhatsApp в разделах */
+.btn--wa { display: block; width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
+
+/* Заставка с логотипом */
+.splash {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: #fff;
+  animation: splashOut .6s ease 1.7s forwards;
+}
+.splash img {
+  width: 170px; opacity: 0;
+  animation: logoIn 1.1s cubic-bezier(.2, .7, .2, 1) .15s forwards;
+}
+.splash__line {
+  display: block; height: 1.5px; width: 0; background: var(--camel);
+  animation: lineIn .8s ease .8s forwards;
+}
+@keyframes logoIn {
+  from { opacity: 0; transform: scale(.82); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+@keyframes lineIn { to { width: 90px; } }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+.no-splash .splash { display: none; }
+@media (prefers-reduced-motion: reduce) { .splash { display: none; } }

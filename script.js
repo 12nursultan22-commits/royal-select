@@ -20,6 +20,17 @@ const shortVolume = (v) => (String(v).match(/\d+[.,]?\d*\s*(мл|ml)/i) || [v])[
 const withMl = (v) => (/^\s*\d+([.,]\d+)?\s*$/.test(String(v ?? "")) ? `${String(v).trim()} мл` : String(v ?? "").trim());
 const hasTwo = (p) => p.volume2 && p.price2;
 const orderName = (p, volume) => `${p.brand} ${p.name}${volume ? `, ${volume}` : ""}`;
+// Ссылки WhatsApp с готовым сообщением
+function orderLink(p, volume, price) {
+  const name = orderName(p, volume);
+  return waLink(p.inStock === false
+    ? `Здравствуйте! Подскажите, когда будет в наличии: ${name}?`
+    : `Здравствуйте! Хочу заказать: ${name}${price ? ` — ${money(price)}` : ""}`);
+}
+function preorderLink(p) {
+  const vol = withMl(p.preorderVolume);
+  return waLink(`Здравствуйте! Хочу оформить предзаказ полного флакона: ${p.brand} ${p.name}${vol ? `, ${vol}` : ""}${p.preorderPrice ? ` — ${money(p.preorderPrice)}` : ""}`);
+}
 function variantsHtml(p) {
   if (!hasTwo(p)) return `<p class="product__meta">${esc(p.volume)}</p>`;
   const opt = (v, price, on) =>
@@ -52,11 +63,11 @@ function renderProducts() {
       <h3 class="product__name">${esc(p.name)}</h3>
       ${variantsHtml(p)}
       <p class="product__price">${p.inStock === false ? "Нет в наличии" : money(p.price)}</p>
-      <a href="#order" class="product__btn" data-product="${esc(orderName(p, p.volume))}">${p.inStock === false ? "Уточнить" : "Заказать"}</a>
+      <a href="${esc(orderLink(p, p.volume, p.price))}" target="_blank" rel="noopener" class="product__btn" data-product="${esc(`${p.brand} ${p.name}`)}" data-out="${p.inStock === false ? 1 : ""}">${p.inStock === false ? "Уточнить" : "Заказать"}</a>
       ${p.preorder ? `<div class="preorder">
         <p class="preorder__title">Полный флакон${p.preorderVolume ? ` ${esc(withMl(p.preorderVolume))}` : ""} — предзаказ</p>
         <p class="preorder__price">${p.preorderPrice ? money(p.preorderPrice) : "Цена по запросу"}</p>
-        <a href="#preorder" class="preorder__btn" data-preorder="${esc(`${p.brand} ${p.name}`)}" data-preorder-volume="${esc(withMl(p.preorderVolume))}">Предзаказ</a>
+        <a href="${esc(preorderLink(p))}" target="_blank" rel="noopener" class="preorder__btn">Предзаказ</a>
       </div>` : ""}
     </article>`).join("");
   emptyEl.hidden = shown.length > 0;
@@ -117,48 +128,26 @@ nav.querySelectorAll("a").forEach((a) =>
     burger.setAttribute("aria-expanded", "false");
   }));
 
-// Кнопка «Заказать» у товара подставляет аромат в форму
-const productField = document.getElementById("productField");
+// Выбор объёма: меняет цену и сообщение для WhatsApp
 productsEl.addEventListener("click", (e) => {
   const vol = e.target.closest(".vol");
-  if (vol) {
-    const card = vol.closest(".product");
-    card.querySelector(".vol.active")?.classList.remove("active");
-    vol.classList.add("active");
-    const order = card.querySelector("[data-product]");
-    order.dataset.product = order.dataset.product.replace(/, [^,]*$/, "") + ", " + vol.dataset.volume;
-    if (!card.classList.contains("product--out"))
-      card.querySelector(".product__price").textContent = money(vol.dataset.price);
-    return;
-  }
-  const pre = e.target.closest("[data-preorder]");
-  if (pre) {
-    const form = document.getElementById("preorderForm");
-    form.elements.product.value = pre.dataset.preorder;
-    form.elements.volume.value = pre.dataset.preorderVolume;
-    return;
-  }
-  const btn = e.target.closest("[data-product]");
-  if (btn) productField.value = btn.dataset.product;
+  if (!vol) return;
+  const card = vol.closest(".product");
+  card.querySelector(".vol.active")?.classList.remove("active");
+  vol.classList.add("active");
+  const order = card.querySelector(".product__btn");
+  const p = products.find((x) => `${x.brand} ${x.name}` === order.dataset.product);
+  if (p) order.href = orderLink(p, vol.dataset.volume, vol.dataset.price);
+  if (!card.classList.contains("product--out"))
+    card.querySelector(".product__price").textContent = money(vol.dataset.price);
 });
 
-// Отправка заявки в WhatsApp
-// Отправка заявки и предзаказа в WhatsApp
-function sendToWhatsApp(e) {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const text = [
-    `Здравствуйте! ${e.target.dataset.title}:`,
-    `Имя: ${f.get("name")}`,
-    `Телефон: ${f.get("phone")}`,
-    f.get("product") && `Аромат: ${f.get("product")}`,
-    f.get("volume") && `Объём: ${f.get("volume")}`,
-    f.get("comment") && `Комментарий: ${f.get("comment")}`,
-  ].filter(Boolean).join("\n");
-  window.open(waLink(text), "_blank");
-}
-document.getElementById("orderForm").addEventListener("submit", sendToWhatsApp);
-document.getElementById("preorderForm").addEventListener("submit", sendToWhatsApp);
+// Кнопки «Заказать» и «Предзаказ» вне карточек
+const WA_TEXT = {
+  order: "Здравствуйте! Хочу сделать заказ.",
+  preorder: "Здравствуйте! Хочу оформить предзаказ полного флакона: ",
+};
+document.querySelectorAll("[data-wa]").forEach((a) => { a.href = waLink(WA_TEXT[a.dataset.wa]); });
 
 // Плавающая кнопка WhatsApp
 document.getElementById("waButton").href = waLink("Здравствуйте! Хочу проконсультироваться по ароматам.");
