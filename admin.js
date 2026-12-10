@@ -6,6 +6,7 @@ const show = (el, on = true) => { el.hidden = !on; };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (n) => Number(n || 0).toLocaleString("ru-RU").replace(/ |,/g, " ") + " ₸";
+const safeImg = (src) => typeof src === "string" && /^(data:image\/(jpeg|png|webp);base64,|https:\/\/)/.test(src);
 const CATEGORY = { women: "Женский", men: "Мужской", unisex: "Унисекс" };
 
 let toastTimer;
@@ -94,7 +95,7 @@ async function start() {
       .map((p) => `
         <li class="a-item">
           <div>
-            ${p.image ? `<img class="a-item__thumb" src="${esc(p.image)}" alt="">` : ""}
+            ${safeImg(p.image) ? `<img class="a-item__thumb" src="${esc(p.image)}" alt="">` : ""}
             <div class="a-item__title">${esc(p.brand)} — ${esc(p.name)}</div>
             <div class="a-item__sub">${esc(p.volume)} · ${CATEGORY[p.category] || ""}</div>
           </div>
@@ -105,8 +106,8 @@ async function start() {
             ${p.preorder ? '<span class="a-tag">Предзаказ</span>' : ""}
           </div>
           <div class="a-item__actions">
-            <button class="a-btn" data-edit="${p.id}">Изменить</button>
-            <button class="a-btn a-btn--danger" data-del="${p.id}">Удалить</button>
+            <button class="a-btn" data-edit="${esc(p.id)}">Изменить</button>
+            <button class="a-btn a-btn--danger" data-del="${esc(p.id)}">Удалить</button>
           </div>
         </li>`).join("");
   }
@@ -209,8 +210,8 @@ async function start() {
         <div class="a-item__tags">${r.visible === false ? '<span class="a-tag a-tag--off">Скрыт</span>' : ""}</div>
         <p class="a-item__text">«${esc(r.text)}»</p>
         <div class="a-item__actions">
-          <button class="a-btn" data-edit="${r.id}">Изменить</button>
-          <button class="a-btn a-btn--danger" data-del="${r.id}">Удалить</button>
+          <button class="a-btn" data-edit="${esc(r.id)}">Изменить</button>
+          <button class="a-btn a-btn--danger" data-del="${esc(r.id)}">Удалить</button>
         </div>
       </li>`).join("");
   }

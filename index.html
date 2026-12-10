@@ -46,13 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>
-    // Заставка — один раз за посещение, при перезагрузке страницы не повторяется
-    try {
-      if (sessionStorage.getItem("rsSplash")) document.documentElement.classList.add("no-splash");
-      sessionStorage.setItem("rsSplash", "1");
-    } catch (e) {}
-  </script>
+  <script src="splash.js"></script>
 </head>
 <body>
   <!-- Заставка с логотипом при входе -->
